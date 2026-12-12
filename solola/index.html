@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caritas Diocese of Solola — Baseline Dashboard | Cross Catholic Outreach</title>
-<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=STozliHNpzcheiT3-yfnFzTJJFnG-QbfKBRGP13-d8zps3A5_Ff7OmnFuyztbGTlZRHc_YTCABdJM5IgJKaFJBB1tIWs2U1xMU1wu0maIE_FdjoC1P4zv2eKnw4_u4EsRgz2OEfV0cBqmWDLX1eeLcJX6L3NN1BL4LyqdFZ2HyrjcP4UfC_9205JlCKa1P2vSS30RaaXTgOqJNYGZUh8_ks5_jA2cBoQ2tfyydI0g2erES0zG5fwzbKkW5heQMvXLmXEQS37gsonPgoepwuNhy3u16PqbByo-QQ4bRUp_bA" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=JJQX8Lq1MiIYNIwcIJrsbIW6ks8N3keLUhk8TDqlBGZcw29o6IOpb88YfcPBdLtOjQVO3Dvk-ys5rnFjDIJkQ1DAh9R0wjENbDcaETpFcQo1IdN-GueYzRNNtKDfacYq1404okFQcnkcC8Y25cMavfCrxUCzoDqaXBhVgalYqIEfoDUPx2Y4hWsp9IvsyVeM2ouNYcJ46jz389_8ZxK7zApqdXcByXEM5uBwCf8zpiESeYLo4_gB2CiVkhhGyZP9euDIScmEx7trWpsqLMr-EkVikEAZlsZmVvTaktDRZQDi18t4bzr8OeOYN8bpBowV" charset="UTF-8"></script><style>
 :root{--red:#7A1E2B;--red2:#9E1B32;--gold:#C19A5B;--gold2:#E8D5B0;--ink:#1E1B18;--mut:#6B6560;--bg:#FAF6EF;--card:#fff;--line:#EDE3D3}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
 .top{height:6px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
@@ -35,7 +35,7 @@ footer{color:var(--mut);text-align:center;padding:10px 22px 30px;font-size:13px}
 <div id="midlineBox" class="hidden"><h2>Midline — Not Yet Collected</h2><p>Do not enter estimates. When Midline is collected in about 3 years, use the <b>same codes</b> and same GEN02 codes (1=Quimal, 2=Paquip, 3=La Candelaria) and add the new values here.</p></div>
 <div id="endlineBox" class="hidden"><h2>Endline — Not Yet Collected</h2><p>Endline will be added after Midline, using the same questionnaire codes.</p></div></div>
 <div id="mainContent">
-<div class="card"><h2>Headline Indicators — <span>Baseline</span></h2><div class="goldline"></div><div class="kpis" id="kpiGrid"></div><p class="muted">Percentages are % Yes among those asked. n = number asked. AGR1-2, AGR04, AGR06, AGR07 are only among growers (n=390). HEA04-2 is only among households with child 0-24 months (n=73).</p></div>
+<div class="card"><h2>Headline Indicators — <span>Baseline</span></h2><div class="goldline"></div><div class="kpis" id="kpiGrid"></div><p id="kpiNote" style="font-size:13px;color:#6B6560;margin:8px 2px 0">Showing overall Baseline values (all communities).</p><p class="muted">Percentages are % Yes among those asked. n = number asked. AGR1-2, AGR04, AGR06, AGR07 are only among growers (n=390). HEA04-2 is only among households with child 0-24 months (n=73).</p></div>
 <div class="card"><h2>Community Comparison — <span>Baseline %</span></h2><div class="goldline"></div><div id="commBars"></div><p class="note"><b>Read this carefully:</b> Gender by community is uneven — Paquip 89.8% female, Quimal 25.7% female, La Candelaria 35.9% female. This reflects who was available for interview, not the population sex ratio. Do not present it as population sex ratio.</p></div>
 <div class="grid2"><div class="card"><h2>Gaps to Watch for <span>Midline</span></h2><div class="goldline"></div><ul><li><b>Agricultural cooperative: 5.4%</b> of growers</li><li><b>Part of community group: 17.7%</b></li><li><b>Healthcare accessed last 3 months: 32.3%</b></li><li><b>Crop diversification: 42.8%</b> of growers</li><li><b>Trust government leaders: 45.5%</b></li><li><b>Can afford healthcare + education: 48.4%</b></li><li><b>No savings group: 88.2%</b></li></ul></div>
 <div class="card"><h2>Strengths — <span>Baseline</span></h2><div class="goldline"></div><ul><li>Basic services within 1 hour walk: <b>94.1%</b></li><li>Health centre within 1 hour walk: <b>92.8%</b></li><li>Enough food all year: <b>90.7%</b></li><li>Birth attended by trained personnel: <b>90.4%</b></li><li>Trust local leaders: <b>89.7%</b></li><li>Churches care for needs: <b>86.5%</b></li><li>Clean water wet season: <b>85.9%</b></li></ul></div></div>
@@ -78,8 +78,46 @@ const commData=[
 {name:"La Candelaria - San Miguel Pochuta",key:"La Candelaria",wet:72.0,dry:73.4,san:78.3,hand:66.4,food:81.8,house:58.7}
 ];
 function reading(p){if(p>=80) return '<span class="pill green">Strength</span>'; if(p>=60) return '<span class="pill amber">Watch</span>'; return '<span class="pill red">Gap</span>';}
-function renderKPIs(){document.getElementById('kpiGrid').innerHTML=indicators.slice(0,12).map(i=>`<div class="kpi" data-sector="${i.sector}"><small>${i.sector} - ${i.code}</small><br><b>${i.pct}%</b><br><small>${i.q}</small><br><small>n=${i.n}</small> ${reading(i.pct)}</div>`).join('');}
-function renderTable(){const s=document.getElementById('sector').value; const rows=indicators.filter(i=>s==='all'||i.sector===s); document.getElementById('indicatorRows').innerHTML=rows.map(i=>`<tr><td><b>${i.code}</b></td><td>${i.sector}</td><td>${i.q}</td><td>${i.n}</td><td><b>${i.pct}%</b></td><td>${reading(i.pct)}</td></tr>`).join('');}
+function commN(key){return key==="Quimal"?206:key==="Paquip"?283:145;}
+function commIndicators(key){
+  const c=commData.find(x=>x.key===key); if(!c) return indicators;
+  const m=[
+    {code:"WAT01-1",sector:"Water",q:"Access to clean / treated water within 15 min in wet season",n:commN(key),pct:c.wet},
+    {code:"WAT01-2",sector:"Water",q:"Access to clean / treated water within 15 min in dry season",n:commN(key),pct:c.dry},
+    {code:"WAT03",sector:"Water",q:"All household members use improved sanitary facility",n:commN(key),pct:c.san},
+    {code:"WAT04",sector:"Water",q:"Could demonstrate proper handwashing - water, soap, rubbing",n:commN(key),pct:c.hand},
+    {code:"AGR09",sector:"Agriculture",q:"Household has enough food to last all year - 3 meals a day",n:commN(key),pct:c.food},
+    {code:"HOU01",sector:"Housing",q:"House built to withstand natural disasters",n:commN(key),pct:c.house},
+  ];
+  return m;
+}
+function renderKPIs(){
+  const comm=document.getElementById('comm').value;
+  const sec=document.getElementById('sector').value;
+  let list = comm==='all' ? indicators.slice(0,12) : commIndicators(comm);
+  if(sec!=='all') list=list.filter(i=>i.sector===sec);
+  if(list.length===0){ document.getElementById('kpiGrid').innerHTML='<div class="kpi" style="grid-column:1/-1">No community-specific value for this sector in this community. The other indicators are only available for All Communities. Switch Sector to All, or Community to All Communities, to see them.</div>'; return; }
+  document.getElementById('kpiGrid').innerHTML=list.map(i=>`<div class="kpi" data-sector="${i.sector}"><small>${i.sector} - ${i.code} ${comm!=='all'?'• '+comm:''}</small><br><b>${i.pct}%</b><br><small>${i.q}</small><br><small>n=${i.n}</small> ${reading(i.pct)}</div>`).join('');
+  const note=document.getElementById('kpiNote'); if(note){ note.textContent = comm==='all' ? 'Showing overall Baseline values (all communities).' : 'Showing community-specific values for this community. Only 6 indicators have verified community breakdowns in the source file — the rest are shown in the table as “Overall only”.'; }
+}
+function renderTable(){
+  const sec=document.getElementById('sector').value;
+  const comm=document.getElementById('comm').value;
+  const cmap={}; if(comm!=='all'){ commIndicators(comm).forEach(i=>cmap[i.code]=i.pct); }
+  const rows=indicators.filter(i=>sec==='all'||i.sector===sec);
+  document.getElementById('indicatorRows').innerHTML=rows.map(i=>{
+    const v = comm==='all' ? `<b>${i.pct}%</b>` : (cmap[i.code]!==undefined ? `<b>${cmap[i.code]}% • ${comm}</b>` : `<span style="color:#8A837E">Overall only — ${i.pct}%</span>`);
+    const rr = comm==='all' ? reading(i.pct) : (cmap[i.code]!==undefined ? reading(cmap[i.code]) : reading(i.pct));
+    return `<tr><td><b>${i.code}</b></td><td>${i.sector}</td><td>${i.q}</td><td>${comm==='all'?i.n: (cmap[i.code]!==undefined?commN(comm):i.n)}</td><td>${v}</td><td>${rr}</td></tr>`;
+  }).join('');
+}
+function filterComm(){
+  const sel=document.getElementById('comm').value;
+  const label = sel==='all' ? 'All Communities (n=634)' : (commData.find(c=>c.key===sel)?.name || sel);
+  const el=document.getElementById('showingComm'); if(el) el.textContent='Showing: '+label;
+  renderKPIs();renderTable();renderComm(); renderTable(); renderComm();
+}
+function filterSector(){ renderKPIs(); renderTable(); }
 function renderComm(){const sel=document.getElementById('comm').value; const list=sel==='all'?commData:commData.filter(c=>c.key===sel); document.getElementById('commBars').innerHTML=list.map(c=>`<h3>${c.name}</h3><div>Water wet ${c.wet}%</div><div class="bar"><div class="fill" style="width:${c.wet}%"></div></div><div>Water dry ${c.dry}%</div><div class="bar"><div class="fill" style="width:${c.dry}%"></div></div><div>Sanitation ${c.san}%</div><div class="bar"><div class="fill" style="width:${c.san}%"></div></div><div>Food all year ${c.food}%</div><div class="bar"><div class="fill" style="width:${c.food}%"></div></div><div>Resilient house ${c.house}%</div><div class="bar"><div class="fill" style="width:${c.house}%"></div></div>`).join(''); document.getElementById('commNote').textContent=sel==='all'?'Showing: All Communities.':'Showing: '+list[0].name;}
 function filterComm(){renderComm();} function filterSector(){renderTable(); const s=document.getElementById('sector').value; document.querySelectorAll('#kpiGrid .kpi').forEach(el=>{el.style.display=(s==='all'||el.dataset.sector===s)?'block':'none';});}
 function showRound(r,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); document.getElementById('baselineBox').classList.toggle('hidden',r!=='baseline'); document.getElementById('midlineBox').classList.toggle('hidden',r!=='midline'); document.getElementById('endlineBox').classList.toggle('hidden',r!=='endline'); document.getElementById('mainContent').style.display=r==='baseline'?'block':'none';}
