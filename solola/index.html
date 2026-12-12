@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caritas Diocese of Solola - Baseline Dashboard</title>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=qRL8yM0k1_5dspCE3tvqIv2HeRMZ98WTDTFR-v7jcaF3gXVBe-_Je0ciXFcFY4X-VMM4Iy2B3jRMl3NV1JSDDLUSi4kriEBgdg8IgPXcZYC2HPjOSUqpRC3gpBoRz5o6f-hmH_c0iPINyfRQk7J5dWZ4bj-JcSGbBcTNa9xYLJW7Vt_9D2HxiVGpcpi7FPh9idLEon_y0uXnQ-i9cwQkXTIGxOTXl7oZte4CiCQgs2cv2qrMmLDNTVoZlKCKLwvtHKHEKYV6zpBMN0RITAMOj5pXHuZF9y46cBl0paAfqKU" charset="UTF-8"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef3f6;color:#1a2a33}
+header{background:#0b4f5c;color:#fff;padding:28px 20px}header h1{margin:0;font-size:30px}header p{opacity:.9;max-width:900px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin:0 0 10px;color:#0b4f5c}h3{margin:16px 0 8px;color:#0b4f5c}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}.tab{border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:700;background:#dbe7ea}.tab.active{background:#0b4f5c;color:#fff}
+select,button{padding:11px 14px;border-radius:10px;border:1px solid #cbd5d9;font-size:15px}button{background:#0b4f5c;color:#fff;border:0;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.kpi{background:#fff;border-radius:14px;padding:16px;border-top:6px solid #0b9a8a}.kpi b{font-size:32px}.kpi small{color:#5a6b73}.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}.green{background:#d9f2e7}.amber{background:#fff0c2}.red{background:#ffd6d6}
+.bar{height:18px;background:#e3ecee;border-radius:999px;overflow:hidden;margin:6px 0 12px}.fill{height:100%;background:#0b9a8a}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #e6ecee;text-align:left;vertical-align:top}th{background:#eef5f6}
+.note{background:#fff8d6;border-left:5px solid #e8b800;padding:14px;border-radius:8px;margin:12px 0}
+.hidden{display:none}.muted{color:#5a6b73}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}header h1{font-size:24px}}
+code{background:#eef3f6;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header><div style="max-width:1180px;margin:0 auto"><h1>Caritas Diocese of Solola - Baseline Dashboard</h1><p>Baseline: 21 Aug to 14 Oct 2026 &nbsp;|&nbsp; 634 interviews, 100% consented &nbsp;|&nbsp; Source: Caritas_diocese_of_Solola_Final_10-15.xlsx + questionnaire codebook</p><p>Midline (in about 3 years) and Endline slots are built in. They show as Not Yet Collected. No fake numbers.</p></div></header>
+<div class="wrap">
+<div class="card">
+<div class="tabs"><button class="tab active" onclick="showRound('baseline',this)">Baseline - Real Data</button><button class="tab" onclick="showRound('midline',this)">Midline - Coming</button><button class="tab" onclick="showRound('endline',this)">Endline - Coming</button></div>
+<div id="baselineBox">
+<p><b>Sample:</b> Household respondents 622 &nbsp;|&nbsp; School reps 12 &nbsp;|&nbsp; Water committee 8 (some overlap) &nbsp;|&nbsp; Mean age 46.0, Median 42 &nbsp;|&nbsp; Female 56.6% (359), Male 43.4% (275)</p>
+<label>Filter by Community: <select id="comm" onchange="filterComm()"><option value="all">All Communities</option><option value="Quimal">Quimal - San Martin Jilotepeque (n=206)</option><option value="Paquip">Paquip - Santa Clara La Laguna (n=283)</option><option value="La Candelaria">La Candelaria - San Miguel Pochuta (n=145)</option></select></label>
+<label style="margin-left:12px">Sector: <select id="sector" onchange="filterSector()"><option value="all">All Sectors</option><option>Agriculture</option><option>Health</option><option>Water</option><option>Housing</option><option>Microenterprise</option><option>Spiritual</option><option>Context</option></select></label>
+<p class="muted" id="commNote">Showing: All Communities. Use the filter to highlight one community in the table below.</p>
+</div>
+<div id="midlineBox" class="hidden"><h2>Midline - Not Yet Collected</h2><p>Do not enter estimates. When Midline is collected in about 3 years, use the <b>same codes</b> and same GEN02 codes (1=Quimal, 2=Paquip, 3=La Candelaria) and add the new values here.</p></div>
+<div id="endlineBox" class="hidden"><h2>Endline - Not Yet Collected</h2><p>Endline will be added after Midline, using the same questionnaire codes.</p></div>
+</div>
+
+<div id="mainContent">
+<div class="card"><h2>Headline Indicators - Baseline</h2><div class="kpis" id="kpiGrid"></div><p class="muted">Percentages are % Yes among those asked. n = number asked. AGR1-2, AGR04, AGR06, AGR07 are only among growers (n=390). HEA04-2 is only among households with child 0-24 months (n=73).</p></div>
+
+<div class="card"><h2>Community Comparison - Baseline %</h2><div id="commBars"></div><p class="note"><b>Read this carefully:</b> Gender by community is uneven - Paquip 89.8% female, Quimal 25.7% female, La Candelaria 35.9% female. This reflects who was available for interview, not the population sex ratio. Do not present it as population sex ratio.</p></div>
+
+<div class="grid2">
+<div class="card"><h2>Gaps to Watch for Midline</h2><ul><li><b>Agricultural cooperative: 5.4%</b> of growers</li><li><b>Part of community group: 17.7%</b></li><li><b>Healthcare accessed last 3 months: 32.3%</b></li><li><b>Crop diversification: 42.8%</b> of growers</li><li><b>Trust government leaders: 45.5%</b></li><li><b>Can afford healthcare + education: 48.4%</b></li><li><b>No savings group: 88.2%</b></li></ul></div>
+<div class="card"><h2>Strengths - Baseline</h2><ul><li>Basic services within 1 hour walk: <b>94.1%</b></li><li>Health centre within 1 hour walk: <b>92.8%</b></li><li>Enough food all year: <b>90.7%</b></li><li>Birth attended by trained personnel: <b>90.4%</b></li><li>Trust local leaders: <b>89.7%</b></li><li>Churches care for needs: <b>86.5%</b></li><li>Clean water wet season: <b>85.9%</b></li></ul></div>
+</div>
+
+<div class="card"><h2>Full Indicator Table - Decoded from Questionnaire</h2><table><thead><tr><th>Code</th><th>Sector</th><th>Question (decoded)</th><th>n Asked</th><th>Baseline % Yes</th><th>Reading</th></tr></thead><tbody id="indicatorRows"></tbody></table></div>
+
+<div class="card"><h2>Education - Small Sample Warning</h2><p>Only <b>n=12 school representatives</b> - 10 Primary, 2 Secondary. Do <b>not</b> present education percentages as population estimates.</p><p><b>Counts only:</b> Total enrolled across 12 schools <b>977</b>, Dropouts reported <b>2</b>, Desks total <b>777</b>, Teachers total <b>69</b>.</p></div>
+
+<div class="card"><h2>Health - MUAC Warning</h2><p><b>177 MUAC measurements:</b> 175 Normal (98.9%), 1 Moderate Acute Malnutrition, 0 Severe. Sample is too small to present as a population malnutrition rate.</p><p>Children under 5 in household: mean 0.35. Diarrhoea in last 3 months among households with under-5s: mean 0.50 children per such household.</p></div>
+
+<div class="card"><h2>Methods - How Codes Were Decoded</h2><ul><li><b>Data file:</b> Caritas_diocese_of_Solola_Final_10-15.xlsx, sheet = data, 634 rows, 135 columns.</li><li><b>Codebook:</b> Caritas diocese of Solola questionnaire HTML / PDF you provided. GEN02: 1=Quimal, 2=Paquip, 3=La Candelaria.</li><li><b>Yes/No:</b> Most questions 1=Yes, 2=No. WAT03, WAT05, WAT06, WAT07, WAT08, WAT10, CXT02, CXT03 use 1=Yes, 0=No.</li><li><b>GEN04:</b> 1=Household Member, 2=Water Committee, 3=School Rep. Select all that apply.</li><li><b>AGR010:</b> Multi-select food groups in last 7 days. Mean food groups = 4.27 out of 8. 35.2% ate 5 or more groups.</li><li><b>SPRT01-03, CXT01:</b> 1=Strongly Agree to 4=Strongly Disagree.</li><li><b>Skip logic respected:</b> AGR1-2 only if grow crops, HEA04-2 only if child 0-24m, EDU only if GEN04=3.</li><li><b>Food / Income:</b> MIC01 and AGR1-3 use Quetzales ranges: Q0-Q500, Q501-Q1000, Q1001-Q2000, Q2001-Q3000, Q3001+.</li></ul></div>
+
+<div class="card"><h2>How to Add Midline in Vercel Later</h2><ol><li>Collect Midline with the <b>same questionnaire codes</b>.</li><li>Open this file in GitHub, find <code>midlineBox</code>, replace the placeholder text with real Midline values.</li><li>Commit. Vercel will redeploy automatically.</li><li>Do not change GEN02 codes or Yes/No codes between rounds, otherwise trends will break.</li></ol><p class="muted">This dashboard is Baseline only. It does not invent Midline or Endline values.</p></div>
+</div>
+</div>
+<script>
+const indicators=[
+{code:"AGR1-1",sector:"Agriculture",q:"Do you or any household member grow any crops?",n:622,pct:62.7},
+{code:"AGR1-2",sector:"Agriculture",q:"Do you sell any of those crops? (only growers)",n:390,pct:35.9},
+{code:"AGR04",sector:"Agriculture",q:"Access to improved agricultural inputs - seeds and fertilizers (only growers)",n:390,pct:74.9},
+{code:"AGR06",sector:"Agriculture",q:"Practicing crop diversification (only growers)",n:390,pct:42.8},
+{code:"AGR07",sector:"Agriculture",q:"Part of an agricultural cooperative (only growers)",n:390,pct:5.4},
+{code:"AGR09",sector:"Agriculture",q:"Household has enough food to last all year - 3 meals a day",n:622,pct:90.7},
+{code:"HEA01",sector:"Health",q:"Accessed healthcare services in last 3 months",n:622,pct:32.3},
+{code:"HEA02",sector:"Health",q:"Walking access to health centre within 1 hour, open 5+ days/week",n:622,pct:92.8},
+{code:"HEA04-2",sector:"Health",q:"Birth attended by trained health personnel (only households with child 0-24m)",n:73,pct:90.4},
+{code:"HOU01",sector:"Housing",q:"House built to withstand natural disasters",n:622,pct:67.2},
+{code:"HOU06",sector:"Housing",q:"Access to water, healthcare and education within 1 hour walk - all 3",n:622,pct:94.1},
+{code:"HOU07",sector:"Housing",q:"Has title ownership for house / land",n:622,pct:73.2},
+{code:"HOU08",sector:"Housing",q:"Current home meets your needs",n:622,pct:72.5},
+{code:"MIC03",sector:"Microenterprise",q:"Can afford household healthcare and education costs",n:622,pct:48.4},
+{code:"SPRT04",sector:"Spiritual",q:"Community is a place where parents and children can thrive",n:622,pct:63.8},
+{code:"SPRT05",sector:"Spiritual",q:"Local churches care for physical and spiritual needs",n:622,pct:86.5},
+{code:"SPRT06",sector:"Spiritual",q:"Participated in 2 church activities in last month",n:622,pct:65.8},
+{code:"SPRT07",sector:"Spiritual",q:"Part of community group meeting at least once every 3 months",n:622,pct:17.7},
+{code:"WAT01-1",sector:"Water",q:"Access to clean / treated water within 15 min in wet season",n:622,pct:85.9},
+{code:"WAT01-2",sector:"Water",q:"Access to clean / treated water within 15 min in dry season",n:622,pct:78.5},
+{code:"WAT03",sector:"Water",q:"All household members use improved sanitary facility",n:622,pct:67.5},
+{code:"WAT04",sector:"Water",q:"Could demonstrate proper handwashing - water, soap, rubbing",n:622,pct:62.1},
+{code:"CXT02",sector:"Context",q:"Trust local leaders in community",n:622,pct:89.7},
+{code:"CXT03",sector:"Context",q:"Trust government leaders / local public authorities",n:622,pct:45.5}
+];
+const commData=[
+{name:"Quimal - San Martin Jilotepeque",key:"Quimal",wet:80.9,dry:57.8,san:64.8,hand:61.8,food:93.5,house:83.9},
+{name:"Paquip - Santa Clara La Laguna",key:"Paquip",wet:96.4,dry:95.7,san:63.9,hand:60.0,food:93.2,house:59.6},
+{name:"La Candelaria - San Miguel Pochuta",key:"La Candelaria",wet:72.0,dry:73.4,san:78.3,hand:66.4,food:81.8,house:58.7}
+];
+function reading(p){if(p>=80) return '<span class="pill green">Strength</span>'; if(p>=60) return '<span class="pill amber">Watch</span>'; return '<span class="pill red">Gap</span>';}
+function renderKPIs(){document.getElementById('kpiGrid').innerHTML=indicators.slice(0,12).map(i=>`<div class="kpi" data-sector="${i.sector}"><small>${i.sector} - ${i.code}</small><br><b>${i.pct}%</b><br><small>${i.q}</small><br><small>n=${i.n}</small> ${reading(i.pct)}</div>`).join('');}
+function renderTable(){const s=document.getElementById('sector').value; const rows=indicators.filter(i=>s==='all'||i.sector===s); document.getElementById('indicatorRows').innerHTML=rows.map(i=>`<tr><td><b>${i.code}</b></td><td>${i.sector}</td><td>${i.q}</td><td>${i.n}</td><td><b>${i.pct}%</b></td><td>${reading(i.pct)}</td></tr>`).join('');}
+function renderComm(){const sel=document.getElementById('comm').value; const list=sel==='all'?commData:commData.filter(c=>c.key===sel); document.getElementById('commBars').innerHTML=list.map(c=>`<h3>${c.name}</h3><div>Water wet ${c.wet}%</div><div class="bar"><div class="fill" style="width:${c.wet}%"></div></div><div>Water dry ${c.dry}%</div><div class="bar"><div class="fill" style="width:${c.dry}%"></div></div><div>Sanitation ${c.san}%</div><div class="bar"><div class="fill" style="width:${c.san}%"></div></div><div>Food all year ${c.food}%</div><div class="bar"><div class="fill" style="width:${c.food}%"></div></div><div>Resilient house ${c.house}%</div><div class="bar"><div class="fill" style="width:${c.house}%"></div></div>`).join(''); document.getElementById('commNote').textContent=sel==='all'?'Showing: All Communities.':'Showing: '+list[0].name;}
+function filterComm(){renderComm();} function filterSector(){renderTable(); const s=document.getElementById('sector').value; document.querySelectorAll('#kpiGrid .kpi').forEach(el=>{el.style.display=(s==='all'||el.dataset.sector===s)?'block':'none';});}
+function showRound(r,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); document.getElementById('baselineBox').classList.toggle('hidden',r!=='baseline'); document.getElementById('midlineBox').classList.toggle('hidden',r!=='midline'); document.getElementById('endlineBox').classList.toggle('hidden',r!=='endline'); document.getElementById('mainContent').style.display=r==='baseline'?'block':'none';}
+renderKPIs(); renderTable(); renderComm();
+</script>
+</body>
+</html>
