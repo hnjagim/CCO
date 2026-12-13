@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caritas Diocese of Homabay — Baseline Dashboard</title>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=ojZkpKGxAtIdCPlgkOZdp17k7QxsG7NXSZ8LOnSHkD5cl0TzkDx7RxZYDM4zPK8VEDSaemsFF1FwZ3XnpJQWRMcOYCJ4wTbuE_chWVpXPH8RXPPxPVKKD5YA2omWPZzwVn6pqQ3_nWfhclWWPq28z-YOHv3IweEQUwZMgCi2NDpNki5hiQJ1gJvt0cv-lfSK1EwiwWpdTA06le7YqC76eXtEvb-ebggqquEbH3h9QVhEH3_N1PZpvUG0wJVR63ynzCuRRXf6i4rz36gmmXDY4w" charset="UTF-8"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#faf6f2;color:#222}
+header{background:#6B0F2A;color:#fff;padding:28px 20px}header h1{margin:0;font-size:30px}header p{color:#f5d67a;margin:6px 0}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.card{background:#fff;border:1px solid #e5d5c8;border-radius:12px;padding:16px;margin:12px 0}
+.warn{background:#fff3cd;border:1px solid #e6c200;border-radius:12px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kpi{background:#fff;border-top:5px solid #6B0F2A;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.kpi b{font-size:28px;color:#6B0F2A}.kpi span{color:#666;font-size:13px}
+select{padding:10px;font-size:16px;width:100%;border-radius:8px;border:1px solid #ccc}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #eee;padding:9px;text-align:left}th{background:#6B0F2A;color:#fff}
+.small{color:#555;font-size:13px}.gold{color:#b8860b;font-weight:700}
+a{color:#6B0F2A}
+</style></head><body>
+<header><h1>Caritas Diocese of Homabay — Baseline Dashboard</h1><p>Water Baseline &nbsp;|&nbsp; 417 interviews &nbsp;|&nbsp; 23 Nov – 4 Dec 2026 &nbsp;|&nbsp; Source: Diocese of Homabay- Water Baseline_WIDE.xlsx</p></header>
+<div class="wrap">
+<div class="warn"><b>⚠ Read before sharing — scope is WATER ONLY.</b><br>
+This Excel contains ONLY <b>WAT + Spiritual (SPRT)</b> modules (47 columns). <b>AGR, HEA, HOU, MIC, EDU, CXT are in the questionnaire but have NO columns in this Excel</b> — they are shown below as <b>Not in this file</b>, not as 0%.<br><br>
+<b>Coverage: 8 of 16 communities.</b> Kojwach, West / North / Central Karachuonyo, Kanyaluo, Kibiri, Wang’chieng and Kendu Bay Town have <b>zero rows — shown as No data, not 0%</b>.<br><br>
+<b>WAT labels:</b> The Homabay questionnaire file has <b>no WAT section</b>. WAT08, WAT09, WAT09-1, WAT010, WAT011 are shown <b>as coded in the file</b>. Do not call WAT09 “cost” or “income” — the file does not say that.
+</div>
 
+<div class="card"><label><b>Filter by community — changes every card below</b></label>
+<select id="comm" onchange="upd()">
+<option value="All">All communities — 417 rows</option>
+<option value="West Kasipul">West Kasipul — 30</option>
+<option value="South Kasipul">South Kasipul — 28</option>
+<option value="Central Kasipul">Central Kasipul — 92</option>
+<option value="East Kamagak">East Kamagak — 55</option>
+<option value="West Kamagak">West Kamagak — 60</option>
+<option value="Kabondo East">Kabondo East — 77</option>
+<option value="Kabondo West">Kabondo West — 34</option>
+<option value="Kokwanyo/Kakelo">Kokwanyo/Kakelo — 41</option>
+</select>
+<p class="small" id="sel">Showing: All communities</p></div>
+
+<div class="grid" id="kpis"></div>
+
+<div class="card"><h2>Water — clean water &amp; sanitation</h2><table><thead><tr><th>Indicator</th><th>Value for selected community</th><th>Denominator</th></tr></thead><tbody id="water"></tbody></table>
+<p class="small">WAT02-1 water source damaged (asked n=178 overall): Yes 88, No 90. WAT02-2 problem type among damaged (n=88): code 1 = 65, code 2 = 20, code 3 = 3 — codes shown as in file. WAT04 distribution (n=400): code 1 = 209, code 2 = 111, code 3 = 80.</p></div>
+
+<div class="card"><h2>Spiritual &amp; community</h2><table><thead><tr><th>Indicator</th><th>Value</th></tr></thead><tbody id="sprt"></tbody></table>
+<p class="small">SPRT01 (1=Strongly Agree to 4=Strongly Disagree, n=400): 1: 27, 2: 129, 3: 117, 4: 127. SPRT02: 1: 37, 2: 158, 3: 72, 4: 133. SPRT03: 1: 69, 2: 191, 3: 40, 4: 100.</p></div>
+
+<div class="card"><h2>Water committee — small sample, read with care</h2><p>WAT05 exists (n=51): Yes 50, No 1. WAT06 (n=50): code 1 = 27, code 0 = 23. WAT07 (n=50): code 1 = 35, code 0 = 15. Codes shown as in file.</p></div>
+
+<div class="card"><h2>Sample</h2><p>Female 351 (84.6%), Male 64 (15.4%) — n=415, 2 missing. Age: mean 46.9, median 45, range 18–89 (n=415). Groups (overlap allowed): Household Member 400, Water Committee 51, School Representative 27. Form versions: 2611201257 (336), 2611171558 (81). Interview duration median 479 seconds.</p></div>
+
+<div class="card"><h2>Modules NOT in this Excel file</h2><p><b>Not in this file:</b> Agriculture (AGR), Health (HEA), Housing (HOU), Microenterprise (MIC), Education (EDU), Context (CXT). They appear in the questionnaire but have no columns in <i>Diocese of Homabay- Water Baseline_WIDE.xlsx</i>. Do not quote percentages for them from this file.</p>
+<p class="small">Source files in same GitHub folder: <a href="Diocese of Homabay- Water Baseline_WIDE.xlsx">Diocese of Homabay- Water Baseline_WIDE.xlsx</a> &nbsp;|&nbsp; <a href="diocese_of_homabay_holistic_baseline_printable.html">diocese_of_homabay_holistic_baseline_printable.html</a></p></div>
+
+<div class="card"><h2>Methodology</h2><p class="small">Denominators: household-module questions use n=400 (those who consented / household module). WAT08 / WAT010 / WAT011 use n=415. WAT09 and WAT09-1 are numeric as coded, median reported, max values flagged as outliers (WAT09 max 3000, WAT09-1 max 25). Skip logic applies — e.g. WAT02-1 was asked of n=178 only. Communities with no rows are No data, never 0%.</p></div>
+</div>
+<script>
+const D={
+"All":{n:"417 rows",wet:"29.0% (116/400)",dry:"36.5% (146/400)",san:"86.5% (346/400)",w10:"33.7% (140/415)",w11:"89.6% (372/415)",w08:"42.9% (178/415)",thrive:"73.8% (295/400)",church:"85.8% (343/400)",part:"79.8% (319/400)",group:"71.5% (286/400)",w09:"median 400, mean 474.5",w091:"median 4, mean 4.5"},
+"West Kasipul":{n:"30",wet:"32.0%",dry:"24.0%",san:"96.0%",w10:"17.2%",w11:"86.2%",w08:"30.0%",thrive:"48.0%",church:"92.0%",part:"56.0%",group:"44.0%",w09:"median 700",w091:"median 5"},
+"South Kasipul":{n:"28",wet:"28.0%",dry:"28.0%",san:"88.0%",w10:"10.7%",w11:"100%",w08:"21.4%",thrive:"28.0%",church:"96.0%",part:"60.0%",group:"28.0%",w09:"median 400",w091:"median 4"},
+"Central Kasipul":{n:"92",wet:"24.2%",dry:"30.8%",san:"85.7%",w10:"29.3%",w11:"87.0%",w08:"48.9%",thrive:"76.9%",church:"89.0%",part:"87.9%",group:"59.3%",w09:"median 360",w091:"median 5"},
+"East Kamagak":{n:"55",wet:"28.8%",dry:"42.3%",san:"96.2%",w10:"41.8%",w11:"94.5%",w08:"50.9%",thrive:"63.5%",church:"88.5%",part:"82.7%",group:"80.8%",w09:"median 500",w091:"median 3"},
+"West Kamagak":{n:"60",wet:"41.1%",dry:"39.3%",san:"96.4%",w10:"40.0%",w11:"90.0%",w08:"33.3%",thrive:"67.9%",church:"85.7%",part:"80.4%",group:"69.6%",w09:"median 300",w091:"median 3"},
+"Kabondo East":{n:"77",wet:"24.7%",dry:"46.8%",san:"66.2%",w10:"61.0%",w11:"88.3%",w08:"62.3%",thrive:"98.7%",church:"97.4%",part:"84.4%",group:"85.7%",w09:"median 500",w091:"median 3"},
+"Kabondo West":{n:"34",wet:"44.1%",dry:"52.9%",san:"85.3%",w10:"17.6%",w11:"100%",w08:"35.3%",thrive:"61.8%",church:"70.6%",part:"67.6%",group:"94.1%",w09:"median 300",w091:"median 5"},
+"Kokwanyo/Kakelo":{n:"41",wet:"17.5%",dry:"17.5%",san:"95.0%",w10:"12.5%",w11:"77.5%",w08:"24.4%",thrive:"95.0%",church:"55.0%",part:"85.0%",group:"87.5%",w09:"median 400",w091:"median 4"}
+};
+function upd(){const k=document.getElementById("comm").value;const d=D[k];
+document.getElementById("sel").textContent="Showing: "+k+" — "+d.n;
+document.getElementById("kpis").innerHTML=
+`<div class="kpi"><b>${d.wet}</b><br><span>Clean water — wet season (WAT01-1)</span></div>
+<div class="kpi"><b>${d.dry}</b><br><span>Clean water — dry season (WAT01-2)</span></div>
+<div class="kpi"><b>${d.san}</b><br><span>Improved sanitation (WAT03)</span></div>
+<div class="kpi"><b>${d.thrive}</b><br><span>Community is place to thrive (SPRT04)</span></div>`;
+document.getElementById("water").innerHTML=
+`<tr><td>Clean water — wet (WAT01-1) Yes</td><td>${d.wet}</td><td>Household module</td></tr>
+<tr><td>Clean water — dry (WAT01-2) Yes</td><td>${d.dry}</td><td>Household module</td></tr>
+<tr><td>Improved sanitation (WAT03) Yes</td><td>${d.san}</td><td>Household module</td></tr>
+<tr><td>WAT010 — code 1</td><td>${d.w10}</td><td>n=415 overall</td></tr>
+<tr><td>WAT011 — code 1</td><td>${d.w11}</td><td>n=415 overall</td></tr>
+<tr><td>WAT08 — code 1</td><td>${d.w08}</td><td>n=415 overall</td></tr>
+<tr><td>WAT09 — as coded</td><td>${d.w09}</td><td>n=415 overall</td></tr>
+<tr><td>WAT09-1 — as coded</td><td>${d.w091}</td><td>n=415 overall</td></tr>`;
+document.getElementById("sprt").innerHTML=
+`<tr><td>Thrive (SPRT04) Yes</td><td>${d.thrive}</td></tr>
+<tr><td>Churches care (SPRT05) Yes</td><td>${d.church}</td></tr>
+<tr><td>Participated 2 church activities (SPRT06) Yes</td><td>${d.part}</td></tr>
+<tr><td>Part of community group (SPRT07) Yes</td><td>${d.group}</td></tr>`;
+} upd();
+</script></body></html>
