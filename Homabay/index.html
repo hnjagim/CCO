@@ -1,41 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Homabay — Power BI style cross-filter dashboard</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=mevAOfuOj4cSSHmtGQbgFFraoFuMoeZbqhwH8ukwoj6HqoPHoWqkHBmHS8zZsknHnK_fduvM4Q-GyYGr_jSKewyaaGj9HY1p4_DoOBwJyU89ULHUP0uqAJpp05GHfkl9kdMQjOi2a8HX4RcTBQYPHO9xbsa3Rucu05SwQgNTFORGhiTNbt_5tK0GwEc-IHa7Vr4Oo0nKZ2IRlA78jkxhiEVZBkn-bWwDmkWa4Y9c95wElYVtH0QNn45koxHpMKGIqMiZTpu9ZehZR5lcKQtG5g" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<title>Homabay — Professional Pie + Tables Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=-nxSeoMvxm_gXN4gSxTnW0CJ5ZPn22h7v9H7FJUd8TsCymNH0j8AZrMvsmXnb3KEs8m5gsjkbSyViKMif0_BDJeB_z1yNyN11vHcaT0JgpTujzFdiqtUrJwPa_4wkSvFv0kcax0wqzEcSIABWGrs5w1Q7cdRoB22W09ZcJQfzxR0FiAyrRh20efZ-k7x5cvoSihlgjk0vWoZAR_uPs1jpKEftEkbGf4ZA7Ipc4dwnZ6aGWmWtyVsy9vVOZKYmRnY4W-qEyTj5fQ89PMbvt-DZg" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#eef1f4;color:#16222e}
-header{background:#102a43;color:#fff;padding:24px 20px;border-bottom:5px solid #c9a227}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:#102a43;color:#fff;padding:24px 20px;border-bottom:5px solid #c9a227}.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
 h1{margin:0;font-size:28px}.badge{background:#c9a227;color:#102a43;font-weight:800;padding:5px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-top:8px}
 .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.kpi b{font-size:26px;display:block}.kpi span{color:#5a6b7a;font-size:13px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 select{padding:10px;border-radius:10px;border:1px solid #cbd5e1;width:100%;font-size:15px}label{font-weight:700;font-size:13px}
 button{cursor:pointer;border:0;border-radius:20px;padding:8px 14px;font-weight:700}
-.seg{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin:5px 0;border-radius:10px;border:2px solid transparent;cursor:pointer;background:#f6f8fa}
-.seg:hover{border-color:#0f7a6d}.seg.active{border-color:#c9a227;background:#fff3c4}.seg .bar{height:10px;background:#e8edf2;border-radius:20px;flex:1;margin:0 10px;overflow:hidden}.seg .bar i{display:block;height:100%;background:#0f7a6d}
-.seg.active .bar i{background:#b9971f}
-.chip{display:inline-block;background:#102a43;color:#fff;padding:6px 10px;border-radius:20px;font-size:13px;margin:3px;cursor:pointer}
-.chip b{color:#ffd84d}#map{height:440px;border-radius:14px}
+.piebox{display:flex;gap:14px;align-items:center}.piebox svg{flex-shrink:0;cursor:pointer}
+.legend{font-size:13px}.legend div{padding:4px 6px;border-radius:8px;cursor:pointer}.legend div.active{background:#fff3c4;outline:2px solid #c9a227}
+.chip{display:inline-block;background:#102a43;color:#fff;padding:6px 10px;border-radius:20px;font-size:13px;margin:3px;cursor:pointer}.chip b{color:#ffd84d}
+#map{height:440px;border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e5eaf0;text-align:left}th{background:#102a43;color:#fff}tr.sel{background:#fff3c4}
 .small{color:#5a6b7a;font-size:13px}.hint{background:#fff7d6;border-left:4px solid #c9a227;padding:10px;border-radius:8px;font-size:14px}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two,.three{grid-template-columns:1fr}}
+.seg{display:flex;justify-content:space-between;padding:7px 10px;margin:4px 0;border-radius:10px;background:#f6f8fa;cursor:pointer}.seg.active{background:#fff3c4;outline:2px solid #c9a227}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two,.three{grid-template-columns:1fr}.piebox{flex-direction:column;align-items:flex-start}}
 </style></head><body>
-<header><div class="wrap"><div style="letter-spacing:2px;font-size:12px">CROSS CATHOLIC OUTREACH • CARITAS</div><h1>Diocese of Homabay — Holistic Baseline</h1><div class="small" style="color:#dbe6f0">Power BI style cross-filtering • Click any chart segment to filter everything else • 415 consented</div><span class="badge">WATER + SPIRITUAL ONLY</span></div></header>
+<header><div class="wrap"><div style="letter-spacing:2px;font-size:12px">CROSS CATHOLIC OUTREACH • CARITAS</div><h1>Diocese of Homabay — Holistic Baseline</h1><div class="small" style="color:#dbe6f0">Professional dashboard • Click any pie slice to cross-filter everything • 415 consented</div><span class="badge">WATER + SPIRITUAL ONLY</span></div></header>
 <div class="wrap">
-<div class="card"><div class="hint">👆 <b>How it works:</b> Click a community bar, a gender slice, a Water answer, or a Spiritual answer. Every KPI, chart, table row and map pin updates. Click the same segment again to un-filter it. Use <b>Clear all filters</b> to reset.</div>
+<div class="card"><div class="hint"><b>How to use:</b> Click any pie slice — Gender, Community, Water, or Spiritual — and every KPI, table, other pie and the map updates. Click the same slice again to clear it. Tables stay below for exact numbers.</div>
 <div class="two" style="margin-top:12px"><div><label>Community (GEN02)</label><select id="commSel"></select></div><div><label>Respondent group (GEN04)</label><select id="grpSel"><option value="">All groups</option><option value="house">Household Member</option><option value="water">Water Committee</option><option value="school">School Representative</option></select></div></div>
-<div style="margin-top:12px"><b>Active filters:</b> <span id="active"></span> <button id="clearBtn" style="background:#c0392b;color:#fff">Clear all filters ✕</button></div>
-<p class="small" id="now"></p></div>
+<div style="margin-top:12px"><b>Active filters:</b> <span id="active"></span> <button id="clearBtn" style="background:#c0392b;color:#fff">Clear all filters ✕</button></div><p class="small" id="now"></p></div>
 <div class="grid" id="kpis"></div>
-<div class="card"><h3 style="margin:0">Community Geopoints — GEN01 (click a pin to filter by that community)</h3><p class="small">One pin per community at the median GEN01 lat/lon. Pins show the <b>filtered</b> n and percentages for that community.</p><div id="map"></div></div>
+<div class="card"><h3 style="margin:0">Community Geopoints — GEN01 (click a pin to filter by that community)</h3><p class="small">One pin per community at the median GEN01 lat/lon. No API key, no watermark. Pins show filtered n and percentages.</p><div id="map"></div></div>
 <div class="three">
-<div class="card"><h3>Respondents by community — click a bar</h3><div id="chComm"></div></div>
-<div class="card"><h3>Gender — click a slice</h3><div id="chGender"></div><h3 style="margin-top:14px">Group — click a slice</h3><div id="chGroup"></div></div>
-<div class="card"><h3>Water — click an answer</h3><div id="chWater"></div><h3 style="margin-top:14px">Spiritual — Thrive — click</h3><div id="chThrive"></div></div>
+<div class="card"><h3>Community share — pie</h3><div id="pieComm"></div></div>
+<div class="card"><h3>Gender — pie</h3><div id="pieGender"></div><h3 style="margin-top:16px">Thrive (SPRT04) — pie</h3><div id="pieThrive"></div></div>
+<div class="card"><h3>Water — wet season — pie</h3><div id="pieWet"></div><h3 style="margin-top:16px">Water — dry season — pie</h3><div id="pieDry"></div></div>
 </div>
 <div class="two">
-<div class="card"><h3>Spiritual detail — click any answer</h3><div id="chSprt"></div></div>
-<div class="card"><h3>Water detail — click any answer</h3><div id="chWatDetail"></div></div>
+<div class="card"><h3>Spiritual — Care for vulnerable (SPRT01) — pie</h3><div id="pieCare"></div></div>
+<div class="card"><h3>Spiritual — Churches care (SPRT05) — pie</h3><div id="pieChurch"></div></div>
 </div>
-<div class="card"><h3>Community table — filtered values • Click a row to filter</h3><div style="overflow:auto"><table><thead><tr><th>Community</th><th>Filtered n</th><th>Female %</th><th>Wet %</th><th>Dry %</th><th>Thrive %</th><th>Church care %</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card"><h3>Tables — exact numbers for the current filter</h3>
+<h4>Community table</h4><div style="overflow:auto"><table><thead><tr><th>Community</th><th>Filtered n</th><th>Female %</th><th>Wet %</th><th>Dry %</th><th>Thrive %</th><th>Church care %</th></tr></thead><tbody id="rowsComm"></tbody></table></div>
+<h4 style="margin-top:18px">Water table by community</h4><div style="overflow:auto"><table><thead><tr><th>Community</th><th>n</th><th>Wet Yes</th><th>Wet No</th><th>Dry Yes</th><th>Dry No</th><th>WAT03 Yes %</th></tr></thead><tbody id="rowsWater"></tbody></table></div>
+<h4 style="margin-top:18px">Spiritual table by community</h4><div style="overflow:auto"><table><thead><tr><th>Community</th><th>n</th><th>Care: Strongly Agree %</th><th>Trust: Strongly Agree %</th><th>Respect: Strongly Agree %</th><th>Thrive Yes %</th><th>Church care Yes %</th><th>Church activities Yes %</th><th>Community group Yes %</th></tr></thead><tbody id="rowsSprt"></tbody></table></div>
+<h4 style="margin-top:18px">Respondent group — table (groups overlap, so totals exceed n)</h4><div id="tblGroup"></div>
+</div>
 <div class="card"><h3>Awaiting full data</h3><p class="small">Supplied file has GEN, WAT, SPRT only. Agriculture, Health, Microenterprise, Context: questionnaire items only, no percentages invented.</p></div>
 <div class="card"><h3>Methodology</h3><p class="small">Anonymised row-level file: 415 consented rows, no names, no exact household GPS. Percentages use answered denominator in the current filter. GEN02 9–16 have no rows in this file.</p></div>
 </div>
@@ -45,11 +49,10 @@ const CENT={"0": {"n": 415, "female": 84.6, "age_med": 45.0, "wet": 29.0, "dry":
 const NAMES={"0": "All", "1": "West Kasipul", "2": "South Kasipul", "3": "Central Kasipul", "4": "East Kamagak", "5": "West Kamagak", "6": "Kabondo East", "7": "Kabondo West", "8": "Kokwanyo/Kakelo", "9": "Kojwach", "10": "West Karachuonyo", "11": "North Karachuonyo", "12": "Central Karachuonyo", "13": "Kanyaluo", "14": "Kibiri", "15": "Wang'chieng", "16": "Kendu Bay Town"};
 
 const COLS=DATA.cols, ROWS=DATA.rows;
-function idx(name){return COLS.indexOf(name)}
-function val(r,name){return r[idx(name)]}
-function pct(arr,fn){let a=arr.filter(x=>fn(x)!=null); return a.length? (a.filter(fn).length/a.length*100):null}
+function idx(n){return COLS.indexOf(n)} function val(r,n){return r[idx(n)]}
+function pct(arr,fn){let a=arr.filter(x=>fn(x)!=null); return a.length?(a.filter(fn).length/a.length*100):null}
 function fmt(v){return v==null?'No data':v.toFixed(1)+'%'}
-let F={comm:null,grp:null,gender:null,wet:null,dry:null,thrive:null,care:null,trust:null,respect:null,churchcare:null};
+let F={comm:null,grp:null,gender:null,wet:null,dry:null,thrive:null,care:null,churchcare:null};
 const commSel=document.getElementById('commSel'), grpSel=document.getElementById('grpSel');
 commSel.innerHTML='<option value="">All communities</option>'+Object.keys(NAMES).filter(k=>k!=='0').map(k=>`<option value="${k}">${k} — ${NAMES[k]}</option>`).join('');
 function syncSelects(){commSel.value=F.comm||''; grpSel.value=F.grp||'';}
@@ -66,70 +69,79 @@ function filtered(exclude){
   if(exclude!=='dry' && F.dry && val(r,'WAT01-2')!==F.dry) return false;
   if(exclude!=='thrive' && F.thrive && val(r,'SPRT04')!==F.thrive) return false;
   if(exclude!=='care' && F.care && val(r,'SPRT01')!==F.care) return false;
-  if(exclude!=='trust' && F.trust && val(r,'SPRT02')!==F.trust) return false;
-  if(exclude!=='respect' && F.respect && val(r,'SPRT03')!==F.respect) return false;
   if(exclude!=='churchcare' && F.churchcare && val(r,'SPRT05')!==F.churchcare) return false;
   return true;
  });
 }
-function toggle(key,value){ F[key]=(F[key]===value?null:value); syncSelects(); render(); updateMap(); }
-function seg(label,n,total,active,onclick){
- let p=total?Math.round(n/total*100):0;
- return `<div class="seg ${active?'active':''}" onclick="${onclick}"><span><b>${label}</b></span><span class="bar"><i style="width:${p}%"></i></span><span><b>${n}</b> • ${p}%</span></div>`;
+function toggle(key,value){F[key]=(F[key]===value?null:value); syncSelects(); render(); updateMap();}
+const COLORS=['#0f7a6d','#102a43','#c9a227','#2a9d8f','#e76f51','#6a4c93','#457b9d','#8ab17d','#f4a261','#264653'];
+function pieHTML(items, key){
+  // items: [{label,n,color,filterVal,active}]
+  let total=items.reduce((s,x)=>s+x.n,0); if(!total) return '<p class="small">No data in current filter.</p>';
+  let a0=-Math.PI/2; let paths=''; let cx=80,cy=80,r=72;
+  items.forEach((it,i)=>{
+    let frac=it.n/total; let a1=a0+frac*Math.PI*2;
+    let large=frac>0.5?1:0;
+    let x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    let d=`M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1} Z`;
+    paths+=`<path d="${d}" fill="${it.color}" stroke="#fff" stroke-width="2" data-k="${key}" data-v="${it.filterVal}" style="cursor:pointer;${it.active?'stroke:#c9a227;stroke-width:4':''}"><title>${it.label}: ${it.n} (${(frac*100).toFixed(1)}%)</title></path>`;
+    a0=a1;
+  });
+  let legend=items.map((it,i)=>`<div class="${it.active?'active':''}" data-k="${key}" data-v="${it.filterVal}"><span style="display:inline-block;width:12px;height:12px;background:${it.color};border-radius:3px"></span> <b>${it.label}</b> — ${it.n} (${total?((it.n/total*100).toFixed(1)):0}%)</div>`).join('');
+  let svg=`<svg width="170" height="170" viewBox="0 0 160 160">${paths}</svg>`;
+  return `<div class="piebox">${svg}<div class="legend">${legend}</div></div>`;
+}
+function bindPies(){
+ document.querySelectorAll('[data-k]').forEach(el=>{
+   el.onclick=()=>{
+     let k=el.dataset.k, v=el.dataset.v;
+     // convert numeric filters
+     let val2 = ['comm','gender','wet','dry','thrive','care','churchcare'].includes(k) ? Number(v) : v;
+     if(k==='comm') val2=String(v);
+     toggle(k,val2);
+   };
+ });
 }
 function render(){
  let all=filtered(null);
- document.getElementById('now').textContent=`Filtered respondents: ${all.length} of 415 • Answered WAT/SPRT in filter: ${all.filter(r=>val(r,'WAT01-1')!=null).length}`;
+ document.getElementById('now').textContent=`Filtered respondents: ${all.length} of 415 • Answered WAT/SPRT: ${all.filter(r=>val(r,'WAT01-1')!=null).length}`;
  let chips=[];
- if(F.comm) chips.push(`Community: ${NAMES[F.comm]} <b>✕</b>`);
- if(F.grp) chips.push(`Group: ${F.grp} <b>✕</b>`);
- if(F.gender) chips.push(`Gender: ${F.gender===2?'Female':'Male'} <b>✕</b>`);
- if(F.wet) chips.push(`Wet: ${F.wet===1?'Yes':'No'} <b>✕</b>`);
- if(F.dry) chips.push(`Dry: ${F.dry===1?'Yes':'No'} <b>✕</b>`);
- if(F.thrive) chips.push(`Thrive: ${F.thrive===1?'Yes':'No'} <b>✕</b>`);
- document.getElementById('active').innerHTML=chips.length?chips.map((c,i)=>`<span class="chip" onclick="clearOne(${i})">${c}</span>`).join(''):'<span class="small">None — showing all 415</span>';
+ if(F.comm) chips.push('Community: '+NAMES[F.comm]); if(F.grp) chips.push('Group: '+F.grp); if(F.gender) chips.push('Gender: '+(F.gender===2?'Female':'Male'));
+ if(F.wet) chips.push('Wet: '+(F.wet===1?'Yes':'No')); if(F.dry) chips.push('Dry: '+(F.dry===1?'Yes':'No')); if(F.thrive) chips.push('Thrive: '+(F.thrive===1?'Yes':'No'));
+ if(F.care) chips.push('Care: '+F.care); if(F.churchcare) chips.push('Church care: '+(F.churchcare===1?'Yes':'No'));
+ document.getElementById('active').innerHTML=chips.length?chips.map(c=>`<span class="chip">${c} <b>✕</b></span>`).join(''):'<span class="small">None — showing all 415</span>';
+ document.querySelectorAll('#active .chip').forEach((el,i)=>el.onclick=()=>{let keys=['comm','grp','gender','wet','dry','thrive','care','churchcare'].filter(k=>F[k]!=null); F[keys[i]]=null; syncSelects(); render(); updateMap();});
  let med=all.map(r=>val(r,'GEN06')).filter(v=>v!=null).sort((a,b)=>a-b);
- let ageMed=med.length?med[Math.floor(med.length/2)]:null;
  document.getElementById('kpis').innerHTML=[
-  ['Filtered n',all.length,'respondents'],['Female',fmt(pct(all,r=>val(r,'GEN07')===2)),'of filtered'],['Median age',ageMed??'No data','years'],['Communities with data',new Set(all.map(r=>val(r,'GEN02'))).size+' of 8','in this file'],
+  ['Filtered n',all.length,'respondents'],['Female',fmt(pct(all,r=>val(r,'GEN07')===2)),'of filtered'],['Median age',med.length?med[Math.floor(med.length/2)]:'No data','years'],['Communities',new Set(all.map(r=>val(r,'GEN02'))).size+' of 8','with data'],
   ['Wet sufficient',fmt(pct(all,r=>val(r,'WAT01-1')===1)),'WAT01-1'],['Dry sufficient',fmt(pct(all,r=>val(r,'WAT01-2')===1)),'WAT01-2'],['Thrive',fmt(pct(all,r=>val(r,'SPRT04')===1)),'SPRT04 Yes'],['Churches care',fmt(pct(all,r=>val(r,'SPRT05')===1)),'SPRT05 Yes']
  ].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
- // community chart uses rows filtered by everything except comm
+ // pies - each uses filtered excluding its own key so slice stays visible
  let baseComm=filtered('comm');
- document.getElementById('chComm').innerHTML=Object.keys(NAMES).filter(k=>k!=='0').map(k=>{let n=baseComm.filter(r=>val(r,'GEN02')==Number(k)).length; return seg(NAMES[k],n,baseComm.length,F.comm===k,`toggle('comm','${k}')`)}).join('') || '<p class="small">No rows in other filters.</p>';
- // gender
+ document.getElementById('pieComm').innerHTML=pieHTML(Object.keys(NAMES).filter(k=>k!=='0').map((k,i)=>({label:NAMES[k],n:baseComm.filter(r=>val(r,'GEN02')==Number(k)).length,color:COLORS[i%COLORS.length],filterVal:k,active:F.comm===k})).filter(x=>x.n>0),'comm');
  let baseG=filtered('gender');
- document.getElementById('chGender').innerHTML=[2,1].map(g=>seg(g===2?'Female':'Male',baseG.filter(r=>val(r,'GEN07')===g).length,baseG.length,F.gender===g,`toggle('gender',${g})`)).join('');
- // group - counts can overlap, use filtered('grp')
- let baseGrp=filtered('grp');
- document.getElementById('chGroup').innerHTML=[
-  ['Household','house','GEN04_1'],['Water Committee','water','GEN04_2'],['School Rep','school','GEN04_3']
- ].map(x=>seg(x[0],baseGrp.filter(r=>val(r,x[2])===1).length,baseGrp.length,F.grp===x[1],`toggle('grp','${x[1]}')`)).join('');
- // water
- let baseW=filtered('wet');
- document.getElementById('chWater').innerHTML='<b>Wet season WAT01-1</b>'+[1,2].map(v=>seg(v===1?'Yes — sufficient':'No',baseW.filter(r=>val(r,'WAT01-1')===v).length,baseW.filter(r=>val(r,'WAT01-1')!=null).length,F.wet===v,`toggle('wet',${v})`)).join('')+'<b>Dry season WAT01-2</b>'+[1,2].map(v=>seg(v===1?'Yes — sufficient':'No',filtered('dry').filter(r=>val(r,'WAT01-2')===v).length,filtered('dry').filter(r=>val(r,'WAT01-2')!=null).length,F.dry===v,`toggle('dry',${v})`)).join('');
- // thrive
+ document.getElementById('pieGender').innerHTML=pieHTML([{label:'Female',n:baseG.filter(r=>val(r,'GEN07')===2).length,color:'#0f7a6d',filterVal:2,active:F.gender===2},{label:'Male',n:baseG.filter(r=>val(r,'GEN07')===1).length,color:'#102a43',filterVal:1,active:F.gender===1}],'gender');
  let baseT=filtered('thrive');
- document.getElementById('chThrive').innerHTML=[1,2].map(v=>seg(v===1?'Yes':'No',baseT.filter(r=>val(r,'SPRT04')===v).length,baseT.filter(r=>val(r,'SPRT04')!=null).length,F.thrive===v,`toggle('thrive',${v})`)).join('');
- // spiritual detail
- let labels={1:'Strongly Agree',2:'Somewhat agree',3:'Somewhat disagree',4:'Strongly disagree'};
- let sprtHtml='';
- [['care','SPRT01','Care for vulnerable'],['trust','SPRT02','Trust each other'],['respect','SPRT03','Respect one another']].forEach(([key,col,title])=>{
-   let b=filtered(key); sprtHtml+=`<b>${title}</b>`+[1,2,3,4].map(v=>seg(labels[v],b.filter(r=>val(r,col)===v).length,b.filter(r=>val(r,col)!=null).length,F[key]===v,`toggle('${key}',${v})`)).join('');
- });
- sprtHtml+=`<b>Churches care SPRT05</b>`+[1,2].map(v=>seg(v===1?'Yes':'No',filtered('churchcare').filter(r=>val(r,'SPRT05')===v).length,filtered('churchcare').filter(r=>val(r,'SPRT05')!=null).length,F.churchcare===v,`toggle('churchcare',${v})`)).join('');
- document.getElementById('chSprt').innerHTML=sprtHtml;
- // water detail WAT03 WAT04
- let b3=filtered(null);
- document.getElementById('chWatDetail').innerHTML=`<b>WAT03 (filtered)</b><p class="small">Yes ${fmt(pct(b3,r=>val(r,'WAT03')===1))} • No ${fmt(pct(b3,r=>val(r,'WAT03')===2))}</p><b>WAT04 distribution (filtered)</b>`+[1,2,3].map(v=>{let n=b3.filter(r=>val(r,'WAT04')===v).length; let t=b3.filter(r=>val(r,'WAT04')!=null).length; return seg('Code '+v,n,t,false,`void(0)`)}).join('');
- // table - per community filtered values
- document.getElementById('rows').innerHTML=Object.keys(NAMES).filter(k=>k!=='0').map(k=>{
-   let sub=all.filter(r=>val(r,'GEN02')==Number(k));
-   return `<tr class="${F.comm===k?'sel':''}" onclick="toggle('comm','${k}')"><td>${NAMES[k]}</td><td>${sub.length}</td><td>${fmt(pct(sub,r=>val(r,'GEN07')===2))}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-1')===1))}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-2')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT04')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT05')===1))}</td></tr>`;
- }).join('');
+ document.getElementById('pieThrive').innerHTML=pieHTML([{label:'Yes',n:baseT.filter(r=>val(r,'SPRT04')===1).length,color:'#0f7a6d',filterVal:1,active:F.thrive===1},{label:'No',n:baseT.filter(r=>val(r,'SPRT04')===2).length,color:'#e76f51',filterVal:2,active:F.thrive===2}],'thrive');
+ let baseW=filtered('wet');
+ document.getElementById('pieWet').innerHTML=pieHTML([{label:'Yes — sufficient',n:baseW.filter(r=>val(r,'WAT01-1')===1).length,color:'#0f7a6d',filterVal:1,active:F.wet===1},{label:'No',n:baseW.filter(r=>val(r,'WAT01-1')===2).length,color:'#e76f51',filterVal:2,active:F.wet===2}],'wet');
+ let baseD=filtered('dry');
+ document.getElementById('pieDry').innerHTML=pieHTML([{label:'Yes — sufficient',n:baseD.filter(r=>val(r,'WAT01-2')===1).length,color:'#0f7a6d',filterVal:1,active:F.dry===1},{label:'No',n:baseD.filter(r=>val(r,'WAT01-2')===2).length,color:'#e76f51',filterVal:2,active:F.dry===2}],'dry');
+ let baseC=filtered('care');
+ let careLabels={1:'Strongly Agree',2:'Somewhat agree',3:'Somewhat disagree',4:'Strongly disagree'};
+ document.getElementById('pieCare').innerHTML=pieHTML([1,2,3,4].map((v,i)=>({label:careLabels[v],n:baseC.filter(r=>val(r,'SPRT01')===v).length,color:COLORS[i],filterVal:v,active:F.care===v})),'care');
+ let baseCh=filtered('churchcare');
+ document.getElementById('pieChurch').innerHTML=pieHTML([{label:'Yes',n:baseCh.filter(r=>val(r,'SPRT05')===1).length,color:'#0f7a6d',filterVal:1,active:F.churchcare===1},{label:'No',n:baseCh.filter(r=>val(r,'SPRT05')===2).length,color:'#e76f51',filterVal:2,active:F.churchcare===2}],'churchcare');
+ bindPies();
+ // tables
+ let rowFn=(k,sub)=>`<tr class="${F.comm===k?'sel':''}" onclick="toggle('comm','${k}')"><td>${NAMES[k]}</td><td>${sub.length}</td><td>${fmt(pct(sub,r=>val(r,'GEN07')===2))}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-1')===1))}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-2')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT04')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT05')===1))}</td></tr>`;
+ document.getElementById('rowsComm').innerHTML=Object.keys(NAMES).filter(k=>k!=='0').map(k=>rowFn(k,all.filter(r=>val(r,'GEN02')==Number(k)))).join('');
+ document.getElementById('rowsWater').innerHTML=Object.keys(NAMES).filter(k=>k!=='0').map(k=>{let sub=all.filter(r=>val(r,'GEN02')==Number(k)); return `<tr><td>${NAMES[k]}</td><td>${sub.length}</td><td>${sub.filter(r=>val(r,'WAT01-1')===1).length}</td><td>${sub.filter(r=>val(r,'WAT01-1')===2).length}</td><td>${sub.filter(r=>val(r,'WAT01-2')===1).length}</td><td>${sub.filter(r=>val(r,'WAT01-2')===2).length}</td><td>${fmt(pct(sub,r=>val(r,'WAT03')===1))}</td></tr>`}).join('');
+ document.getElementById('rowsSprt').innerHTML=Object.keys(NAMES).filter(k=>k!=='0').map(k=>{let sub=all.filter(r=>val(r,'GEN02')==Number(k)); return `<tr><td>${NAMES[k]}</td><td>${sub.length}</td><td>${fmt(pct(sub,r=>val(r,'SPRT01')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT02')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT03')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT04')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT05')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT06')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT07')===1))}</td></tr>`}).join('');
+ let bg=filtered('grp');
+ document.getElementById('tblGroup').innerHTML=`<table><thead><tr><th>Group</th><th>n (in current other filters)</th><th>Wet %</th><th>Dry %</th><th>Thrive %</th></tr></thead><tbody>${[['Household','house','GEN04_1'],['Water Committee','water','GEN04_2'],['School Rep','school','GEN04_3']].map(x=>{let sub=bg.filter(r=>val(r,x[2])===1); return `<tr><td>${x[0]}</td><td>${sub.length}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-1')===1))}</td><td>${fmt(pct(sub,r=>val(r,'WAT01-2')===1))}</td><td>${fmt(pct(sub,r=>val(r,'SPRT04')===1))}</td></tr>`}).join('')}</tbody></table><p class="small">Groups overlap — one respondent can be in more than one group, so group n values sum to more than filtered n.</p>`;
 }
-function clearOne(i){ let keys=[]; if(F.comm)keys.push('comm'); if(F.grp)keys.push('grp'); if(F.gender)keys.push('gender'); if(F.wet)keys.push('wet'); if(F.dry)keys.push('dry'); if(F.thrive)keys.push('thrive'); let k=keys[i]; if(k)F[k]=null; syncSelects(); render(); updateMap(); }
-document.getElementById('clearBtn').onclick=()=>{F={comm:null,grp:null,gender:null,wet:null,dry:null,thrive:null,care:null,trust:null,respect:null,churchcare:null}; syncSelects(); render(); updateMap();};
+document.getElementById('clearBtn').onclick=()=>{F={comm:null,grp:null,gender:null,wet:null,dry:null,thrive:null,care:null,churchcare:null}; syncSelects(); render(); updateMap();};
 commSel.onchange=()=>{F.comm=commSel.value||null; render(); updateMap();};
 grpSel.onchange=()=>{F.grp=grpSel.value||null; render(); updateMap();};
 var map=L.map('map').setView([-0.54,34.5],9);
@@ -143,8 +155,7 @@ function updateMap(){
    let isSel=F.comm===k;
    let m=L.circleMarker([c.lat,c.lon],{radius:isSel?15:10+Math.min(8,sub.length/12),color:'#102a43',fillColor:isSel?'#c9a227':'#0f7a6d',fillOpacity:1,weight:3}).addTo(layer);
    m.bindPopup(`<b>${NAMES[k]}</b><br>Filtered n=${sub.length}<br>Wet ${fmt(pct(sub,r=>val(r,'WAT01-1')===1))}<br>Dry ${fmt(pct(sub,r=>val(r,'WAT01-2')===1))}<br>Thrive ${fmt(pct(sub,r=>val(r,'SPRT04')===1))}<br>GEN01 median ${c.lat}, ${c.lon}`);
-   m.on('click',()=>{toggle('comm',k);});
-   bounds.push([c.lat,c.lon]);
+   m.on('click',()=>{toggle('comm',k);}); bounds.push([c.lat,c.lon]);
  });
  if(F.comm && CENT[F.comm] && CENT[F.comm].lat){map.setView([CENT[F.comm].lat,CENT[F.comm].lon],12);}
  else if(bounds.length){map.fitBounds(bounds,{padding:[30,30]});}
