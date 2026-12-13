@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homabay — Power BI style cross-filter dashboard</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=byhCFfcIYbCIu8M-VQV5c-CLFpqOfG3TZoS07t9DlcFIYPL9LeUAfhDeB3lOlNt9XEWfJxkFhD5qqwpLG4LNLNeO7mQm7JZrN9CZtOIkKQLrDBex3E3r7CB8Q2n6XC_GCmNY1QBpZUThWO6u2Ty-RjvIz-qbeO3jv7JUEeeD9a2-r3hQ_crzo2J_j0aBvdT2mVIIMHKdCQXu9zAAoHK8QFpDZUbARwk2NlNOZ4I4LceHB1cfmvM7VrjQ6CoCVuV6GkZSuNqqiTIkB-_VH-MnvQ" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=mevAOfuOj4cSSHmtGQbgFFraoFuMoeZbqhwH8ukwoj6HqoPHoWqkHBmHS8zZsknHnK_fduvM4Q-GyYGr_jSKewyaaGj9HY1p4_DoOBwJyU89ULHUP0uqAJpp05GHfkl9kdMQjOi2a8HX4RcTBQYPHO9xbsa3Rucu05SwQgNTFORGhiTNbt_5tK0GwEc-IHa7Vr4Oo0nKZ2IRlA78jkxhiEVZBkn-bWwDmkWa4Y9c95wElYVtH0QNn45koxHpMKGIqMiZTpu9ZehZR5lcKQtG5g" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#eef1f4;color:#16222e}
 header{background:#102a43;color:#fff;padding:24px 20px;border-bottom:5px solid #c9a227}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 h1{margin:0;font-size:28px}.badge{background:#c9a227;color:#102a43;font-weight:800;padding:5px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-top:8px}
@@ -133,7 +133,7 @@ document.getElementById('clearBtn').onclick=()=>{F={comm:null,grp:null,gender:nu
 commSel.onchange=()=>{F.comm=commSel.value||null; render(); updateMap();};
 grpSel.onchange=()=>{F.grp=grpSel.value||null; render(); updateMap();};
 var map=L.map('map').setView([-0.54,34.5],9);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
 var layer=L.layerGroup().addTo(map);
 function updateMap(){
  layer.clearLayers(); let all=filtered(null); let bounds=[];
